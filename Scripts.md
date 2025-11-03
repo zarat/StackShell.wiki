@@ -3,7 +3,7 @@ Threading
 ```
 var finished;
 
-function RunProcess(processId)
+function Process(processId)
 {
     for (var index = 0; index < 100; index++)
         Print("Process " + processId + ": " + index);
@@ -13,8 +13,8 @@ function RunProcess(processId)
 function main()
 {
     finished = 0;
-    run RunProcess(1);
-    run RunProcess(2);
+    run Process(1);
+    run Process(2);
     while (finished < 2)
         yield;
 }
