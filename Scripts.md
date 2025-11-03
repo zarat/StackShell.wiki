@@ -13,8 +13,8 @@ function RunProcess(processId)
 function main()
 {
     finished = 0;
-    thread RunProcess(1);
-    thread RunProcess(2);
+    run RunProcess(1);
+    run RunProcess(2);
     while (finished < 2)
         yield;
 }
