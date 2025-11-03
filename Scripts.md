@@ -63,8 +63,8 @@ function main()
 {
     QUEUE_LOCK = "queue_lock";
     queue = {};
-    thread enqueue();
-    thread dequeue();
+    run enqueue();
+    run dequeue();
     while(true) yield;
 }
 ```
