@@ -1,21 +1,39 @@
 Threading
 
 ```
-var finished;
+var queue;
 
-function Process(processId)
+function enqueue()
 {
-    for (var index = 0; index < 100; index++)
-        Print("Process " + processId + ": " + index);
-    ++finished;
+    var value= 0;
+    while(true)
+    {
+        queue += value;
+        Print("Queued: " + value);
+        ++value;
+    }
+}
+
+function dequeue()
+{
+    while(true)
+    {
+        var index, value;
+        foreach (index, value in queue)
+        {
+            queue -= value;
+            Print("Dequeued: " + value);
+            break;
+        }
+    }
 }
 
 function main()
 {
-    finished = 0;
-    run Process(1);
-    run Process(2);
-    while (finished < 2)
+    queue = {};
+    run enqueue();
+    run dequeue();
+    while(true) 
         yield;
 }
 ```
