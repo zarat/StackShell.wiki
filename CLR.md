@@ -176,3 +176,40 @@ function main()
     Console.WriteLine(Map.ContainsKey("a")); // false
 }
 ```
+
+# Cryptography
+
+```Javascript
+function main()
+{
+    var keyPair = createNew();
+	var pub = createFromImported(keyPair.privateKey);
+	
+	var Console = clr("System.Console", false);
+	Console.WriteLine(pub);
+	
+}
+
+function createFromImported(privateKey)
+{
+    var Console = clr("System.Console", false);
+    var Crypt = clr("System.Security.Cryptography.RSACryptoServiceProvider", [2048]);
+	var Convert = clr("System.Convert", false);
+	
+	Crypt.ImportCspBlob(Convert.FromBase64String(privateKey));
+	
+	return Convert.ToBase64String(Crypt.ExportCspBlob(false));
+}
+
+function createNew()
+{
+    var Console = clr("System.Console", false);
+    var Crypt = clr("System.Security.Cryptography.RSACryptoServiceProvider", [2048]);
+	var Convert = clr("System.Convert", false);
+	
+	var pub = Convert.ToBase64String(Crypt.ExportCspBlob(false));
+    var pri = Convert.ToBase64String(Crypt.ExportCspBlob(true));
+    
+	return { "publicKey": pub, "privateKey": pri };
+}
+```
