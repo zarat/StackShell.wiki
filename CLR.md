@@ -15,6 +15,39 @@ var b64 = Convert.ToBase64String([ 'h', 'e', 'l', 'l', 'o' ]);
 Console.WriteLine(b64);
 ```
 
+# BitConverter
+
+```Javascript
+var Console;
+var Convert;
+var Utf8;
+var BitConverter;
+
+function main()
+{
+    Console = clr("System.Console", []);
+    Convert = clr("System.Convert", []);          
+    Utf8 = clr("System.Text.UTF8Encoding", []); 
+    BitConverter = clr("System.BitConverter", []);    
+
+    // string -> byte[]
+    var bytes = Utf8.GetBytes("hello");
+
+    // byte[] -> base64
+    var b64 = Convert.ToBase64String(bytes);
+    Console.WriteLine(b64); // aGVsbG8=
+
+    // base64 -> byte[]
+    var plainBytes = Convert.FromBase64String(b64);
+
+    Console.WriteLine(BitConverter.ToString(plainBytes)); // 68-65-6C-6C-6F
+
+    // byte[] -> string
+    var plain = Utf8.GetString(plainBytes);
+    Console.WriteLine(plain); // hello
+}
+```
+
 # Path
 
 ```Javascript
