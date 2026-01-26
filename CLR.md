@@ -1,3 +1,33 @@
+# StringBuilder
+
+```Javascript
+var Console = clr("System.Console", []);
+var SB = clr("System.Text.StringBuilder", []);
+SB.Append("Hi ");
+SB.Append("Manuel");
+Console.WriteLine(SB.ToString());
+```
+
+# Regex
+
+```Javascript
+var Console = clr("System.Console", []);
+var Regex = clr("System.Text.RegularExpressions.Regex", []);
+var r = clr("System.Text.RegularExpressions.Regex", ["\\d+"]);
+Console.WriteLine(r.IsMatch("abc123"));
+```
+
+# StopWatch
+
+```Javascript
+var Console = clr("System.Console", []);
+var SW = clr("System.Diagnostics.Stopwatch", []);
+SW.Start();
+Console.WriteLine("work...");
+SW.Stop();
+Console.WriteLine(SW.ElapsedMilliseconds.ToString());
+```
+
 # Dictionary
 
 ```Javascript
