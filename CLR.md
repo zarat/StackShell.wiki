@@ -7,11 +7,7 @@ var Dict;
 function main()
 {
     Console = clr("System.Console", []);
-
-    Dict = clr(
-        "System.Collections.Generic.Dictionary`2[System.String,System.Object]",
-        []
-    );
+    Dict = clr("System.Collections.Generic.Dictionary`2[System.String,System.Object]", []);
 
     // hinzufügen
     Dict.Add("a", 1);
@@ -44,7 +40,7 @@ var Map;
 function main()
 {
     Console = clr("System.Console", []);
-    Map     = clr("System.Collections.Hashtable", []);
+    Map = clr("System.Collections.Hashtable", []);
 
     // hinzufügen
     Map.Add("a", 1);
