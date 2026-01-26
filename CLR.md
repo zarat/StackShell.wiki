@@ -1,3 +1,36 @@
+# Path
+
+```Javascript
+var Console = clr("System.Console", []);
+var Path = clr("System.IO.Path", []);
+Console.WriteLine(Path.Combine(["C:\\temp", "a.txt"]));
+```
+
+# List
+
+```Javascript
+var Console = clr("System.Console", []);
+var List = clr("System.Collections.Generic.List`1[System.String]", []);
+List.Add("a");
+List.Add("b");
+Console.WriteLine(List.get_Item(0));
+```
+
+# Directory
+
+```Javascript
+var Console = clr("System.Console", []);
+var Directory = clr("System.IO.Directory", []);
+Console.WriteLine(Directory.Exists("C:\\temp"));
+```
+
+# FileInfo/DirectoryInfo
+
+```Javascript
+var FileInfo = clr("System.IO.FileInfo", ["C:\\temp\\qrcode.png"]);
+Console.WriteLine(FileInfo.Length.ToString());
+```
+
 # StringBuilder
 
 ```Javascript
