@@ -1,3 +1,20 @@
+# DateTime
+
+```Javascript
+var Console  = clr("System.Console", false);
+var DT = clr("System.DateTime", false);
+Console.WriteLine(DT.Now.ToString("dd.MM"));
+```
+
+# Base64
+
+```Javascript
+var Console = clr("System.Console", []);
+var Convert = clr("System.Convert", []);
+var b64 = Convert.ToBase64String([ 'h', 'e', 'l', 'l', 'o' ]);
+Console.WriteLine(b64);
+```
+
 # Path
 
 ```Javascript
